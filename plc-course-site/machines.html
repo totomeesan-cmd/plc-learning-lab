@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machines · PLC Learning Lab</title>
+<meta name="description" content="Four runnable machines with live ladder, I/O table and animation.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html">Home</a><a href="what-is-a-plc.html">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html">Bits and data</a><a href="ladder-symbols.html">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html" aria-current="page">Machines</a><a href="method.html">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<section id="machines">
+  <div class="sh"><h1>8 · Machines you can run</h1><p>Each machine has its own parts, wiring table and ladder program. The ladder on the right is live: it is the real logic running the picture on the left.</p></div>
+  <div class="tabs" id="mtabs" role="tablist"></div>
+  <p class="mblurb" id="mblurb"></p>
+  <div class="mgrid">
+    <div class="col">
+      <div id="mscene"></div>
+      <div class="ctls" id="mctls"></div>
+      <div><button class="btn ghost" id="mreset" type="button">Reset machine</button></div>
+      <h4>Input and output table</h4>
+      <div class="tbl"><table><thead><tr><th>Addr</th><th>Name</th><th>Device</th><th>State</th></tr></thead><tbody id="mio"></tbody></table></div>
+    </div>
+    <div class="col">
+      <h4>Ladder program (live)</h4>
+      <div class="ladder" id="mladder"></div>
+      <h4>Read it rung by rung</h4>
+      <ol class="says" id="msays"></ol>
+      <h4>Try this</h4>
+      <ol class="try" id="mtry"></ol>
+      <p class="note" id="mnote"></p>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Previous and next page"><a href="languages.html"><small>Previous</small>← Languages</a><a class="nx" href="method.html"><small>Next</small>Method →</a></nav>
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

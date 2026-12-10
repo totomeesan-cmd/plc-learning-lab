@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bits and data · PLC Learning Lab</title>
+<meta name="description" content="Bits, words, number systems and data types, with a bit builder.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html">Home</a><a href="what-is-a-plc.html">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html" aria-current="page">Bits and data</a><a href="ladder-symbols.html">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html">Machines</a><a href="method.html">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<section id="data">
+  <div class="sh"><h1>5 · Bits, words and data types</h1><p>Everything in a PLC is stored as bits. A bit is one ON/OFF value. Click the bits below to build a 16-bit word and see what number it makes.</p></div>
+  <div class="lab">
+    <div class="bitgrid" id="bitgrid"></div>
+    <div class="fields"><label class="field">Or type a number (0 to 65535)<input id="b-in" type="number" min="0" max="65535" value="0"></label></div>
+    <div class="readout">
+      <div class="ro"><span>Unsigned (WORD)</span><b id="b-u">0</b></div>
+      <div class="ro"><span>Signed (INT)</span><b id="b-s">0</b></div>
+      <div class="ro"><span>Hexadecimal</span><b id="b-h">0x0000</b></div>
+      <div class="ro"><span>Binary</span><b id="b-b" style="font-size:14px">0000 0000 0000 0000</b></div>
+    </div>
+  </div>
+  <div class="tbl gap"><table><thead><tr><th>Type</th><th>Size</th><th>Range or meaning</th><th>Use for</th></tr></thead><tbody>
+    <tr><td class="n">BOOL</td><td>1 bit</td><td>FALSE or TRUE</td><td>Buttons, sensors, lamps, internal relays</td></tr>
+    <tr><td class="n">BYTE</td><td>8 bits</td><td>0 to 255</td><td>Small numbers, flags</td></tr>
+    <tr><td class="n">WORD</td><td>16 bits</td><td>0 to 65535</td><td>Raw values, bit patterns</td></tr>
+    <tr><td class="n">INT</td><td>16 bits</td><td>−32768 to 32767</td><td>Counts, setpoints</td></tr>
+    <tr><td class="n">DINT</td><td>32 bits</td><td>about ±2.1 billion</td><td>Large counts, positions</td></tr>
+    <tr><td class="n">REAL</td><td>32 bits</td><td>Floating point, decimals</td><td>Temperature, flow, scaled values</td></tr>
+    <tr><td class="n">TIME</td><td>32 bits</td><td>For example T#5s or T#2m30s</td><td>Timer presets</td></tr>
+  </tbody></table></div>
+</section>
+</main>
+<nav class="pager" aria-label="Previous and next page"><a href="scan-cycle.html"><small>Previous</small>← Scan cycle</a><a class="nx" href="ladder-symbols.html"><small>Next</small>Ladder symbols →</a></nav>
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

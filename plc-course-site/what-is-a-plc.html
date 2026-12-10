@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a PLC · PLC Learning Lab</title>
+<meta name="description" content="Why PLCs exist, what they do, and how they compare with relays and PCs.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html">Home</a><a href="what-is-a-plc.html" aria-current="page">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html">Bits and data</a><a href="ladder-symbols.html">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html">Machines</a><a href="method.html">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<section id="what">
+  <div class="sh"><h1>1 · What is a PLC?</h1><p>A PLC (programmable logic controller) is a rugged industrial computer. It reads inputs, runs a stored program, and switches outputs. It does this all day, in hot, dusty and electrically noisy places.</p></div>
+  <div class="two">
+    <div class="tile"><h3>Why it exists</h3><p>Before PLCs, machines were controlled by panels full of relays, wired by hand. Changing the logic meant rewiring. In the late 1960s, car makers asked for a replacement that could be reprogrammed instead of rewired. The first PLCs used ladder logic, which looks like the relay diagrams electricians already knew.</p></div>
+    <div class="tile"><h3>What it does in practice</h3><ul><li>Starts and stops motors, pumps and conveyors</li><li>Runs sequences: fill, mix, heat, drain</li><li>Counts products and measures time</li><li>Reads temperature, level and pressure</li><li>Raises alarms and talks to touch screens and other PLCs</li></ul></div>
+  </div>
+  <div class="tbl gap"><table><thead><tr><th>Question</th><th>Relay panel</th><th>PLC</th><th>PC or microcontroller</th></tr></thead><tbody>
+    <tr><td class="n">Change the logic</td><td>Rewire the panel</td><td>Edit the program and download</td><td>Edit the code and upload</td></tr>
+    <tr><td class="n">Built for factories</td><td>Yes</td><td>Yes: vibration, heat, noise, 24 V I/O</td><td>Usually not, unless an industrial model</td></tr>
+    <tr><td class="n">Who programs it</td><td>Electrician</td><td>Electrician or engineer, often in ladder</td><td>Software developer</td></tr>
+    <tr><td class="n">Typical use</td><td>Very simple machines</td><td>Machines and process plants</td><td>Data, vision, user interfaces</td></tr>
+  </tbody></table></div>
+  <div class="three gap">
+    <div class="tile"><span class="k">Size</span><h3>Compact (fixed)</h3><p>CPU, power supply and a fixed number of I/O points in one box. Good for small machines and for learning.</p></div>
+    <div class="tile"><span class="k">Size</span><h3>Modular</h3><p>A rack or rail where you plug in a CPU, power supply and the I/O modules you need. Grows with the machine.</p></div>
+    <div class="tile"><span class="k">Where</span><h3>Where you meet them</h3><p>Bottling lines, packaging machines, lifts, water pumping stations, car washes, traffic systems, building air conditioning.</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Previous and next page"><a href="index.html"><small>Previous</small>← Home</a><a class="nx" href="hardware.html"><small>Next</small>Hardware →</a></nav>
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

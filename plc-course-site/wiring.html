@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring · PLC Learning Lab</title>
+<meta name="description" content="Inputs, outputs, sinking and sourcing, and 4 to 20 mA analog signals.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html">Home</a><a href="what-is-a-plc.html">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html" aria-current="page">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html">Bits and data</a><a href="ladder-symbols.html">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html">Machines</a><a href="method.html">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<section id="io">
+  <div class="sh"><h1>3 · Wiring inputs and outputs</h1><p>The program is only half the job. The wiring decides what the program can see and do. These are the ideas that matter most.</p></div>
+  <div class="two">
+    <div class="tile"><span class="k">Digital input</span><h3>Normally open or normally closed</h3><p>A digital input is ON or OFF, usually 24 V DC. A start button is wired normally open (NO): the input turns ON when pressed. A stop button is wired normally closed (NC): the input is ON until it is pressed, and a broken wire looks like a press. The machine stops. That is the fail-safe choice.</p></div>
+    <div class="tile"><span class="k">Digital input</span><h3>Sinking and sourcing</h3><p>A PNP sensor puts +24 V on its output when active, so it needs a sinking input module. An NPN sensor pulls its output to 0 V when active, so it needs a sourcing input module. Both kinds exist. Check the module datasheet before wiring.</p></div>
+  </div>
+  <div class="tbl gap"><table><thead><tr><th>Output type</th><th>Switches</th><th>Speed</th><th>Typical notes</th></tr></thead><tbody>
+    <tr><td class="n">Relay</td><td>AC or DC, different voltages per output</td><td>Slow (milliseconds)</td><td>Contacts wear out. Good for mixed voltages and lamps, small contactors, solenoids.</td></tr>
+    <tr><td class="n">Transistor</td><td>DC only</td><td>Very fast</td><td>No moving parts. Good for fast pulses. Small current per output.</td></tr>
+    <tr><td class="n">Triac</td><td>AC only</td><td>Fast</td><td>No moving parts. Suited to AC loads. Check leakage current on small loads.</td></tr>
+  </tbody></table></div>
+  <div class="two gap">
+    <div class="tile"><span class="k">Protection</span><h3>Inductive loads need protection</h3><p>A coil (contactor, relay, solenoid) makes a voltage spike when it is switched off. Put a diode across DC coils and an RC snubber across AC coils, or use a part that has one built in. This protects the output and reduces electrical noise.</p></div>
+    <div class="tile"><span class="k">Good wiring habits</span><h3>Keep it tidy and safe</h3><ul><li>Keep signal wires away from motor power wires</li><li>Use shielded cable for analog signals, grounded at one end</li><li>Fuse the outputs and the sensor supply</li><li>Label every wire to match the I/O table</li></ul></div>
+  </div>
+  <div class="sh gap"><h3 style="font-size:1.4rem">Analog signals: 4 to 20 mA</h3><p>Analog inputs read a value, not just on or off. The most common signal is 4 to 20 mA. The “live zero” at 4 mA is useful: if the reading falls to 0 mA, the wire is broken, not “zero level”. Move the slider and watch.</p></div>
+  <div class="lab">
+    <div class="fields">
+      <label class="field">Low value at 4 mA<input id="a-lo" type="number" value="0"></label>
+      <label class="field">High value at 20 mA<input id="a-hi" type="number" value="100"></label>
+      <label class="field">Unit<input id="a-un" type="text" value="% level"></label>
+    </div>
+    <label class="field">Signal from the transmitter: <b id="a-mal" class="mono">12.0 mA</b><input id="a-ma" type="range" min="0" max="24" step="0.1" value="12"></label>
+    <div class="gauge" id="a-g"><i id="a-gi" style="width:50%"></i></div>
+    <div class="readout">
+      <div class="ro"><span>Engineering value</span><b id="a-val">50</b></div>
+      <div class="ro"><span>Raw count (example 12-bit, 0 to 20 mA)</span><b id="a-raw">2458</b></div>
+      <div class="ro"><span>Status</span><b id="a-st" style="font-size:15px">OK</b></div>
+    </div>
+    <p class="mono" style="font-size:12.5px;color:var(--muted)">value = low + (mA − 4) ÷ 16 × (high − low)</p>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Previous and next page"><a href="hardware.html"><small>Previous</small>← Hardware</a><a class="nx" href="scan-cycle.html"><small>Next</small>Scan cycle →</a></nav>
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

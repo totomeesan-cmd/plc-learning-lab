@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladder symbols · PLC Learning Lab</title>
+<meta name="description" content="Contacts, coils, timers and counters as small live programs.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html">Home</a><a href="what-is-a-plc.html">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html">Bits and data</a><a href="ladder-symbols.html" aria-current="page">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html">Machines</a><a href="method.html">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<section id="symbols">
+  <div class="sh"><h1>6 · Ladder symbols, one at a time</h1><p>Each card is a tiny live program. Use the controls, watch the wires turn green, and read the rung out loud in plain words.</p></div>
+  <div class="cards" id="cards"></div>
+  <div class="legend"><span><i style="background:var(--on)"></i>power flowing</span><span><i style="background:var(--wire-off)"></i>no power</span><span>| |&nbsp; contact (a question)</span><span>( )&nbsp; coil (an action)</span></div>
+  <div class="sh gap"><h3 style="font-size:1.4rem">More instructions you will meet</h3><p>These are the same idea as the cards above: a condition on the left, an action on the right.</p></div>
+  <div class="three">
+    <div class="tile"><span class="k">Compare</span><h3>= ≠ &lt; &gt; ≤ ≥</h3><p>A contact that passes power when a comparison is true, for example “tank level &gt; 80”.</p></div>
+    <div class="tile"><span class="k">Math</span><h3>+ − × ÷</h3><p>Calculates with numbers: add production counts, scale a raw analog value into units.</p></div>
+    <div class="tile"><span class="k">Move</span><h3>MOV</h3><p>Copies a value from one place to another, for example loads a timer preset or a recipe value.</p></div>
+    <div class="tile"><span class="k">Edge</span><h3>One-shot (rising or falling edge)</h3><p>Is true for exactly one scan when a bit changes. Use it to do something once per button press.</p></div>
+    <div class="tile"><span class="k">Timers</span><h3>TON, TOF, TP</h3><p>On-delay waits before turning on. Off-delay waits before turning off. Pulse (TP) gives a fixed-length pulse.</p></div>
+    <div class="tile"><span class="k">Counters</span><h3>CTU, CTD, CTUD</h3><p>Count up, count down, or both. Used for parts, people in a car park, or cycles for maintenance.</p></div>
+    <div class="tile"><span class="k">Sequence</span><h3>Shift and step instructions</h3><p>Move through the steps of a process in order. Many programs use one bit per step.</p></div>
+    <div class="tile"><span class="k">Control</span><h3>PID</h3><p>Holds a value steady (temperature, pressure, flow) by adjusting an analog output.</p></div>
+    <div class="tile"><span class="k">Jumps</span><h3>Subroutines and jumps</h3><p>Split a long program into named parts. The CPU can skip parts that are not needed.</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Previous and next page"><a href="data-types.html"><small>Previous</small>← Bits and data</a><a class="nx" href="languages.html"><small>Next</small>Languages →</a></nav>
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

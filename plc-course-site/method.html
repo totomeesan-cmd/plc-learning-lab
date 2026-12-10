@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method · PLC Learning Lab</title>
+<meta name="description" content="How to plan, write and test a PLC program, and mistakes to avoid.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html">Home</a><a href="what-is-a-plc.html">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html">Bits and data</a><a href="ladder-symbols.html">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html">Machines</a><a href="method.html" aria-current="page">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<section id="method">
+  <div class="sh"><h1>9 · How to write a PLC program</h1><p>Good programmers spend more time planning and testing than typing. Follow the same steps every time.</p></div>
+  <ol class="steps2">
+    <li><span><b>Describe the machine in words.</b> What starts it, what stops it, what can go wrong. Write it down before you open the software.</span></li>
+    <li><span><b>List every input and output.</b> Give each a name and an address, and note whether the device is normally open or normally closed. This is your I/O table.</span></li>
+    <li><span><b>Draw the sequence.</b> Use a flowchart, a timing diagram or a list of steps. Mark where a human must press something.</span></li>
+    <li><span><b>Write the program in small pieces.</b> One idea per rung. Start with the safety and stop conditions, then add the normal operation.</span></li>
+    <li><span><b>Simulate first.</b> Force inputs and watch the ladder. Test the odd cases: both buttons together, power loss, a sensor stuck on.</span></li>
+    <li><span><b>Test on the machine carefully.</b> With the load disconnected or the machine guarded, then with the load.</span></li>
+    <li><span><b>Document it.</b> Comment every rung, and save a dated copy of the program.</span></li>
+  </ol>
+  <div class="two gap">
+    <div class="tile"><h3>Common mistakes</h3><ul><li><b>Double coil.</b> The same output used as a coil in two rungs. The last rung wins and the first seems to “not work”.</li><li><b>Wrong contact for NC devices.</b> A stop button wired NC needs a normally open contact in the ladder.</li><li><b>Order of rungs.</b> Using a result from a rung further down gives you the old value for one scan.</li><li><b>Timer in a rung that goes false.</b> The timer resets to zero. Hold the rung true on purpose.</li><li><b>No plan for power loss.</b> Decide which bits must be remembered (retentive) and which must start clean.</li></ul></div>
+    <div class="tile"><h3>Good habits</h3><ul><li>Use clear names: PUMP_RUN, not M17</li><li>Put the stop condition in series, never in parallel</li><li>Keep the emergency stop in the hardware, not only in the program</li><li>Reset counters and sequence steps on start-up</li><li>Change one thing at a time, then test</li></ul></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="Previous and next page"><a href="machines.html"><small>Previous</small>← Machines</a><a class="nx" href="troubleshooting.html"><small>Next</small>Fixing faults →</a></nav>
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

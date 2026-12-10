@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC Learning Lab</title>
+<meta name="description" content="A complete course on PLC programming: hardware, wiring, scan cycle, ladder logic and other languages, runnable machines, troubleshooting, quiz and projects.">
+<script>try{var t=localStorage.getItem('plc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="bar"><a class="brand" href="index.html">PLC Learning Lab</a><button id="theme" class="themebtn" type="button" aria-label="Switch between light and dark theme">Light / Dark</button></div>
+<nav class="sitenav" aria-label="Course pages"><a href="index.html" aria-current="page">Home</a><a href="what-is-a-plc.html">What is a PLC</a><a href="hardware.html">Hardware</a><a href="wiring.html">Wiring</a><a href="scan-cycle.html">Scan cycle</a><a href="data-types.html">Bits and data</a><a href="ladder-symbols.html">Ladder symbols</a><a href="languages.html">Languages</a><a href="machines.html">Machines</a><a href="method.html">Method</a><a href="troubleshooting.html">Fixing faults</a><a href="software.html">Software</a><a href="quiz.html">Quiz</a><a href="projects.html">Projects</a><a href="glossary.html">Glossary</a></nav></div></header>
+<div class="wrap">
+<main>
+<header class="hero">
+  <div class="eyebrow">Programmable logic controller</div>
+  <h1>PLC Learning Lab</h1>
+  <p class="lede">A complete course on PLC programming. Learn what a PLC is, how it is wired, how the scan cycle works, how to read and write ladder logic, and then run four real machines and watch the power flow through the program.</p>
+  <div class="flowline" aria-label="PLC signal flow"><span class="chip">Inputs</span><span class="arr">→</span><span class="chip">Ladder program</span><span class="arr">→</span><span class="chip">Outputs</span><span class="arr">↺ repeats every few milliseconds</span></div>
+  <div class="hwbar" style="margin-top:22px"><a class="btn" href="what-is-a-plc.html" style="text-decoration:none">Start the course</a><a class="btn ghost" href="machines.html" style="text-decoration:none">Jump to the machines</a></div>
+</header>
+<section id="map" style="padding-top:36px">
+  <div class="sh"><h2>Course map</h2><p>Go in order, or jump to what you need. Every page ends with a link to the next one.</p></div>
+  <div class="map"><a href="what-is-a-plc.html"><span class="n">01</span><b>What is a PLC</b><span class="d">Why PLCs exist, what they do, and how they compare with relays and PCs.</span></a><a href="hardware.html"><span class="n">02</span><b>Hardware</b><span class="d">Every part of a PLC, with a signal trace from button to motor.</span></a><a href="wiring.html"><span class="n">03</span><b>Wiring</b><span class="d">Inputs, outputs, sinking and sourcing, and 4 to 20 mA analog signals.</span></a><a href="scan-cycle.html"><span class="n">04</span><b>Scan cycle</b><span class="d">The four steps a PLC repeats many times a second.</span></a><a href="data-types.html"><span class="n">05</span><b>Bits and data</b><span class="d">Bits, words, number systems and data types, with a bit builder.</span></a><a href="ladder-symbols.html"><span class="n">06</span><b>Ladder symbols</b><span class="d">Contacts, coils, timers and counters as small live programs.</span></a><a href="languages.html"><span class="n">07</span><b>Languages</b><span class="d">The five IEC 61131-3 languages, side by side.</span></a><a href="machines.html"><span class="n">08</span><b>Machines</b><span class="d">Four runnable machines with live ladder, I/O table and animation.</span></a><a href="method.html"><span class="n">09</span><b>Method</b><span class="d">How to plan, write and test a PLC program, and mistakes to avoid.</span></a><a href="troubleshooting.html"><span class="n">10</span><b>Fixing faults</b><span class="d">Fault-finding steps for common problems, and safety rules.</span></a><a href="software.html"><span class="n">11</span><b>Software</b><span class="d">The main PLC brands and their programming tools.</span></a><a href="quiz.html"><span class="n">12</span><b>Quiz</b><span class="d">Ten questions with instant explanations.</span></a><a href="projects.html"><span class="n">13</span><b>Projects</b><span class="d">Ten practice projects from beginner to advanced.</span></a><a href="glossary.html"><span class="n">14</span><b>Glossary</b><span class="d">Plain-language definitions of the key terms.</span></a></div>
+</section>
+<section id="how">
+  <div class="sh"><h2>How to learn with this site</h2></div>
+  <div class="three">
+    <div class="tile"><h3>Read, then try</h3><p>Each page explains one idea in plain words, then lets you try it: press buttons, flip switches, drag sliders.</p></div>
+    <div class="tile"><h3>Follow the power</h3><p>In every ladder diagram, green wires carry power. If an output does not turn on, look for the contact that breaks the green path.</p></div>
+    <div class="tile"><h3>Build it yourself</h3><p>Finish with the quiz and the practice projects. Redraw the programs in TRiLOGI or any other ladder editor.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="sitefoot">PLC Learning Lab. Addresses like I1 and Q1 are examples; each PLC brand names its inputs, outputs and memory differently, but the ladder logic works the same way.</footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
